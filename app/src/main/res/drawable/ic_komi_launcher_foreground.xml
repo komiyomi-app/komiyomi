@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Komiyomi launcher icon (concept A), foreground layer. Artwork stays inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Left page -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,30h26a8,8 0,0 1,8 8v36a6,6 0,0 0,-6 -6H30z" />
+    <!-- Right page -->
+    <path
+        android:fillColor="#C9C2FF"
+        android:pathData="M78,30H64v44a6,6 0,0 1,6 -6h8z" />
+    <!-- Play button -->
+    <path
+        android:fillColor="#5B4BDB"
+        android:pathData="M40,42l14,8 -14,8z" />
+</vector>

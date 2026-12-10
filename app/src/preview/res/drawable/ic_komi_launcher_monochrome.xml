@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KOMI: Debug (.debug) build launcher icon, monochrome (themed icons): normal artwork with a small "DEBUG" along the bottom -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M30,30h26a8,8 0,0 1,8 8v36a6,6 0,0 0,-6 -6H30z M40,42l14,8 -14,8z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M78,30H64v44a6,6 0,0 1,6 -6h8z" />
+    <group android:translateX="42.45" android:translateY="79.5" android:scaleX="0.5" android:scaleY="0.5">
+        <path
+            android:strokeColor="#FF000000"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M0,0 H3 A4,6 0 0 1 3,12 H0 Z" />
+    </group>
+    <group android:translateX="47.35" android:translateY="79.5" android:scaleX="0.5" android:scaleY="0.5">
+        <path
+            android:strokeColor="#FF000000"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M7,0 H0 V12 H7 M0,6 H5.5" />
+    </group>
+    <group android:translateX="52.25" android:translateY="79.5" android:scaleX="0.5" android:scaleY="0.5">
+        <path
+            android:strokeColor="#FF000000"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M0,0 H3.5 A3,3 0 0 1 3.5,6 H0 M0,6 H4 A3,3 0 0 1 4,12 H0 Z" />
+    </group>
+    <group android:translateX="57.15" android:translateY="79.5" android:scaleX="0.5" android:scaleY="0.5">
+        <path
+            android:strokeColor="#FF000000"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M0,0 V8.5 A3.5,3.5 0 0 0 7,8.5 V0" />
+    </group>
+    <group android:translateX="62.05" android:translateY="79.5" android:scaleX="0.5" android:scaleY="0.5">
+        <path
+            android:strokeColor="#FF000000"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M6.6,2 A3.5,6 0 1 0 7,8 V6.5 H4" />
+    </group>
+</vector>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Komiyomi launcher icon (concept A), monochrome layer for Android 13+ themed icons.
+     The play button is cut out of the left page. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M30,30h26a8,8 0,0 1,8 8v36a6,6 0,0 0,-6 -6H30z M40,42l14,8 -14,8z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M78,30H64v44a6,6 0,0 1,6 -6h8z" />
+</vector>

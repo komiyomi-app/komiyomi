@@ -1,0 +1,92 @@
+import kotlin.Boolean;
+
+-- Ported from TachiyomiSY data/src/main/sqldelight/tachiyomi/data/merged.sq @ c66aa22 (C1).
+-- Merge sources: one komi_merge row per merged entry (an entry whose source is the merged source,
+-- MERGED_SOURCE_ID), one komi_merged_entry row per underlying entry. Chapters/episodes stay on the
+-- underlying entries. chapter_priority is also the D5 "Source order" (0 = tried first).
+-- Columns are named entry_id in both databases so one repository can read both.
+
+CREATE TABLE komi_merge(
+    entry_id INTEGER NOT NULL PRIMARY KEY,
+    chapter_sort_mode INTEGER NOT NULL DEFAULT 0,
+    info_entry_id INTEGER,
+    FOREIGN KEY(entry_id) REFERENCES mangas (_id)
+    ON DELETE CASCADE,
+    FOREIGN KEY(info_entry_id) REFERENCES mangas (_id)
+    ON DELETE SET NULL
+);
+
+CREATE TABLE komi_merged_entry(
+    _id INTEGER NOT NULL PRIMARY KEY,
+    merge_id INTEGER NOT NULL,
+    entry_id INTEGER NOT NULL,
+    fetch_chapter_updates INTEGER AS Boolean NOT NULL DEFAULT 1,
+    download_chapters INTEGER AS Boolean NOT NULL DEFAULT 1,
+    chapter_priority INTEGER NOT NULL DEFAULT 0,
+    UNIQUE(merge_id, entry_id),
+    FOREIGN KEY(merge_id) REFERENCES komi_merge (entry_id)
+    ON DELETE CASCADE,
+    FOREIGN KEY(entry_id) REFERENCES mangas (_id)
+    ON DELETE CASCADE
+);
+
+CREATE INDEX komi_merged_entry_merge_id_index ON komi_merged_entry(merge_id);
+
+selectMerge:
+SELECT entry_id, chapter_sort_mode, info_entry_id
+FROM komi_merge
+WHERE entry_id = :entryId;
+
+upsertMerge:
+INSERT INTO komi_merge(entry_id, chapter_sort_mode, info_entry_id)
+VALUES (:entryId, :chapterSortMode, :infoEntryId)
+ON CONFLICT(entry_id) DO UPDATE SET
+    chapter_sort_mode = excluded.chapter_sort_mode,
+    info_entry_id = excluded.info_entry_id;
+
+deleteMerge:
+DELETE FROM komi_merge
+WHERE entry_id = :entryId;
+
+selectEntriesByMergeId:
+SELECT _id, merge_id, entry_id, fetch_chapter_updates, download_chapters, chapter_priority
+FROM komi_merged_entry
+WHERE merge_id = :mergeId
+ORDER BY chapter_priority, _id;
+
+selectMergeIdsByEntryId:
+SELECT merge_id
+FROM komi_merged_entry
+WHERE entry_id = :entryId;
+
+insertEntry:
+INSERT OR IGNORE INTO komi_merged_entry(
+    merge_id, entry_id, fetch_chapter_updates, download_chapters, chapter_priority
+)
+VALUES (:mergeId, :entryId, :fetchChapterUpdates, :downloadChapters, :chapterPriority);
+
+updateEntry:
+UPDATE komi_merged_entry SET
+    fetch_chapter_updates = :fetchChapterUpdates,
+    download_chapters = :downloadChapters,
+    chapter_priority = :chapterPriority
+WHERE _id = :id;
+
+deleteEntryById:
+DELETE FROM komi_merged_entry
+WHERE _id = :id;
+
+-- Chapters of every underlying entry of a merge (de-duplicated in Kotlin, see MergedItems.kt).
+selectChaptersByMergeId:
+SELECT C.*
+FROM chapters C
+JOIN komi_merged_entry ME
+ON ME.entry_id = C.manga_id
+LEFT JOIN excluded_scanlators ES
+ON C.manga_id = ES.manga_id
+AND C.scanlator = ES.scanlator
+WHERE ME.merge_id = :mergeId
+AND (
+    :applyScanlatorFilter = 0
+    OR ES.scanlator IS NULL
+);

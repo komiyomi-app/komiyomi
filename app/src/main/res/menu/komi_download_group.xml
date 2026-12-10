@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Komiyomi: menu for a source or title group in the download queue -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/komi_group_move_to_top"
+        android:title="@string/action_move_to_top" />
+    <item
+        android:id="@+id/komi_group_move_to_bottom"
+        android:title="@string/action_move_to_bottom" />
+    <item
+        android:id="@+id/komi_group_cancel"
+        android:title="@string/action_cancel_all" />
+</menu>

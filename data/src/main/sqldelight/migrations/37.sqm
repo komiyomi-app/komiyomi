@@ -1,0 +1,50 @@
+-- KOMI: library counts (total, read, unread) count each chapter number once when a source lists
+-- the same chapter from several scanlators.
+DROP VIEW IF EXISTS libraryView;
+
+CREATE VIEW libraryView AS
+SELECT
+    M.*,
+    coalesce(C.total, 0) AS totalCount,
+    coalesce(C.readCount, 0) AS readCount,
+    coalesce(C.latestUpload, 0) AS latestUpload,
+    coalesce(C.fetchedAt, 0) AS chapterFetchedAt,
+    coalesce(C.lastRead, 0) AS lastRead,
+    coalesce(C.bookmarkCount, 0) AS bookmarkCount,
+    coalesce(MC.category_id, 0) AS category
+FROM mangas M
+-- KOMI --> C1: a merged entry also counts the chapters of its underlying entries (CH = chapters + owner)
+LEFT JOIN(
+    SELECT
+        CH.owner_id AS manga_id,
+        -- KOMI: duplicate copies of a chapter number (several scanlators) count once, like the title page
+        CAST(count(DISTINCT CASE WHEN CH.chapter_number >= 0 THEN CH.chapter_number END)
+            + total(CH.chapter_number < 0) AS INTEGER) AS total,
+        CAST(count(DISTINCT CASE WHEN CH.chapter_number >= 0 AND CH.read THEN CH.chapter_number END)
+            + total(CH.chapter_number < 0 AND CH.read) AS REAL) AS readCount,
+        coalesce(max(CH.date_upload), 0) AS latestUpload,
+        coalesce(max(history.last_read), 0) AS lastRead,
+        coalesce(max(CH.date_fetch), 0) AS fetchedAt,
+        sum(CH.bookmark) AS bookmarkCount
+    FROM (
+        SELECT chapters.*, chapters.manga_id AS owner_id
+        FROM chapters
+        UNION ALL
+        SELECT chapters.*, komi_merged_entry.merge_id AS owner_id
+        FROM chapters
+        JOIN komi_merged_entry
+        ON komi_merged_entry.entry_id = chapters.manga_id
+    ) AS CH
+    LEFT JOIN excluded_scanlators
+    ON CH.manga_id = excluded_scanlators.manga_id
+    AND CH.scanlator = excluded_scanlators.scanlator
+    LEFT JOIN history
+    ON CH._id = history.chapter_id
+    WHERE excluded_scanlators.scanlator IS NULL
+    GROUP BY CH.owner_id
+) AS C
+ON M._id = C.manga_id
+-- KOMI <--
+LEFT JOIN mangas_categories AS MC
+ON MC.manga_id = M._id
+WHERE M.favorite = 1;

@@ -1,0 +1,25 @@
+Komiyomi
+Copyright 2026 The Komiyomi Open Source Project
+
+Komiyomi is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Komiyomi is a fork of Aniyomi and includes code from the following projects,
+all licensed under the Apache License, Version 2.0. Their copyright notices are
+kept in the source files they apply to.
+
+  Aniyomi      - https://github.com/aniyomiorg/aniyomi
+                 Copyright The Aniyomi Open Source Project
+                 (Komiyomi's base; forked at the git tag `fork-point`)
+
+  Mihon        - https://github.com/mihonapp/mihon
+                 Copyright The Mihon Open Source Project
+
+  Tachiyomi    - https://github.com/tachiyomiorg/tachiyomi
+                 Copyright The Tachiyomi Open Source Project
+
+  TachiyomiSY  - https://github.com/jobobby04/TachiyomiSY
+                 Copyright The TachiyomiSY Open Source Project
+
+Files changed from upstream are marked with "KOMI" comments.
+Third-party libraries and their licenses are listed in the app under
+Settings > About > Open source licenses.

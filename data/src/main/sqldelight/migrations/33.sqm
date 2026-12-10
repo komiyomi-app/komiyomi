@@ -1,0 +1,14 @@
+-- Komiyomi: tracker title <-> local entry links (K6/K7).
+CREATE TABLE komi_media_link(
+    _id INTEGER NOT NULL PRIMARY KEY,
+    tracker_id INTEGER NOT NULL,
+    remote_id INTEGER NOT NULL,
+    manga_id INTEGER NOT NULL,
+    source_id INTEGER NOT NULL,
+    created_at INTEGER NOT NULL,
+    UNIQUE (tracker_id, remote_id) ON CONFLICT REPLACE,
+    FOREIGN KEY(manga_id) REFERENCES mangas (_id)
+    ON DELETE CASCADE
+);
+
+CREATE INDEX komi_media_link_manga_id_index ON komi_media_link(manga_id);

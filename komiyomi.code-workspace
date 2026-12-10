@@ -1,0 +1,74 @@
+{
+  "folders": [
+    { "name": "Komiyomi (app)", "path": "." },
+    { "name": "Docs & guide", "path": "docs" },
+    { "name": "Ref: Aniyomi", "path": "upstream/aniyomi" },
+    { "name": "Ref: Mihon", "path": "upstream/mihon" },
+    { "name": "Ref: TachiyomiSY", "path": "upstream/tachiyomisy" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/build": true,
+      "**/.gradle": true,
+      "**/.idea": true,
+      "**/.kotlin": true
+    },
+    "search.exclude": {
+      "**/build": true,
+      "**/.gradle": true,
+      "upstream": true
+    },
+    "files.watcherExclude": {
+      "**/build/**": true,
+      "**/.gradle/**": true,
+      "**/upstream/**": true
+    },
+    "editor.rulers": [120],
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "markdown.preview.breaks": false
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Build debug APK",
+        "type": "shell",
+        "command": "./gradlew assembleDebug",
+        "options": { "cwd": "${workspaceFolder:Komiyomi (app)}" },
+        "group": { "kind": "build", "isDefault": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Install on phone",
+        "type": "shell",
+        "command": "./gradlew installDebug",
+        "options": { "cwd": "${workspaceFolder:Komiyomi (app)}" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Format code (spotless)",
+        "type": "shell",
+        "command": "./gradlew spotlessApply",
+        "options": { "cwd": "${workspaceFolder:Komiyomi (app)}" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Clean build",
+        "type": "shell",
+        "command": "./gradlew clean",
+        "options": { "cwd": "${workspaceFolder:Komiyomi (app)}" },
+        "problemMatcher": []
+      }
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "fwcd.kotlin",
+      "mathiasfrohlich.kotlin",
+      "vscjava.vscode-gradle",
+      "yzhang.markdown-all-in-one",
+      "bierner.markdown-mermaid"
+    ]
+  }
+}

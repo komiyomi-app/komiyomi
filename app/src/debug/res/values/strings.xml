@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher name for dev (.dev) builds, so they can be told apart from the release app -->
+<resources>
+    <string name="app_name" translatable="false">Komiyomi Dev</string>
+</resources>
