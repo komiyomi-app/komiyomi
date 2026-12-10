@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Extensions tab repo cards (C2) -->
+    <plurals name="repo_extension_count">
+        <item quantity="one">%d extension</item>
+        <item quantity="other">%d extensions</item>
+    </plurals>
+    <plurals name="library_plus_one_done">
+        <item quantity="one">%d title moved on</item>
+        <item quantity="other">%d titles moved on</item>
+    </plurals>
+    <plurals name="year_anime">
+        <item quantity="one">%1$d episode · %2$d anime</item>
+        <item quantity="other">%1$d episodes · %2$d anime</item>
+    </plurals>
+    <plurals name="year_manga">
+        <item quantity="one">%1$d chapter · %2$d manga</item>
+        <item quantity="other">%1$d chapters · %2$d manga</item>
+    </plurals>
+</resources>

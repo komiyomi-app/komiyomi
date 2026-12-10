@@ -1,0 +1,12 @@
+-- Ported from TachiyomiSY data/src/main/sqldelight/tachiyomi/data/saved_search.sq @ c66aa22 (C2).
+-- Saved source-browse searches: a query plus the filter state as JSON (SY format).
+CREATE TABLE komi_saved_search(
+    _id INTEGER NOT NULL PRIMARY KEY,
+    source INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    query TEXT,
+    filters_json TEXT,
+    search_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE UNIQUE INDEX komi_saved_search_source_name_idx ON komi_saved_search(source, name);

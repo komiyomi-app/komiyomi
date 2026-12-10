@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- KOMI: tonal badge behind the splash logo -->
+    <color name="komi_splash_cookie">#FF2F3A4D</color>
+</resources>

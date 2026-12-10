@@ -1,0 +1,19 @@
+-- Komiyomi: "Remove leftover titles" in Data and storage. A leftover is a title that is not in the
+-- library, has no reading progress or bookmarks, and is not part of a merged entry. They pile up from
+-- browsing, matching and changing sources. Queries only, no tables.
+
+countLeftovers:
+SELECT count(*) FROM mangas
+WHERE favorite = 0
+AND _id NOT IN (SELECT DISTINCT manga_id FROM chapters WHERE read = 1 OR last_page_read != 0 OR bookmark = 1)
+AND _id NOT IN (SELECT entry_id FROM komi_merged_entry)
+AND _id NOT IN (SELECT merge_id FROM komi_merged_entry)
+AND _id NOT IN (SELECT info_entry_id FROM komi_merge WHERE info_entry_id IS NOT NULL);
+
+deleteLeftovers:
+DELETE FROM mangas
+WHERE favorite = 0
+AND _id NOT IN (SELECT DISTINCT manga_id FROM chapters WHERE read = 1 OR last_page_read != 0 OR bookmark = 1)
+AND _id NOT IN (SELECT entry_id FROM komi_merged_entry)
+AND _id NOT IN (SELECT merge_id FROM komi_merged_entry)
+AND _id NOT IN (SELECT info_entry_id FROM komi_merge WHERE info_entry_id IS NOT NULL);

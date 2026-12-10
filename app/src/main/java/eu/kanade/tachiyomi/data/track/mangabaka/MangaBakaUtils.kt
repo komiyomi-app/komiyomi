@@ -1,0 +1,15 @@
+// Ported from Mihon app/src/main/java/eu/kanade/tachiyomi/data/track/mangabaka/MangaBakaUtils.kt @ 0ea2a8a
+package eu.kanade.tachiyomi.data.track.mangabaka
+
+import eu.kanade.tachiyomi.data.database.models.manga.MangaTrack
+
+internal fun MangaTrack.toApiStatus() = when (status) {
+    MangaBaka.CONSIDERING -> "considering"
+    MangaBaka.COMPLETED -> "completed"
+    MangaBaka.DROPPED -> "dropped"
+    MangaBaka.PAUSED -> "paused"
+    MangaBaka.PLAN_TO_READ -> "plan_to_read"
+    MangaBaka.READING -> "reading"
+    MangaBaka.REREADING -> "rereading"
+    else -> throw NotImplementedError("Unknown status: $status")
+}

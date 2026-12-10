@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KOMI: expressive splash: the logo on a soft cookie badge.
+     Kept inside the middle 160dp so Android 12+ (which masks the icon to a circle) shows it whole. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="240dp"
+        android:height="240dp">
+        <color android:color="@android:color/transparent" />
+    </item>
+    <item
+        android:width="156dp"
+        android:height="156dp"
+        android:drawable="@drawable/komi_splash_cookie"
+        android:gravity="center" />
+    <item
+        android:width="84dp"
+        android:height="84dp"
+        android:drawable="@drawable/ic_ani"
+        android:gravity="center" />
+</layer-list>

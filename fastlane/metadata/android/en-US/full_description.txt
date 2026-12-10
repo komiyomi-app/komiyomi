@@ -1,0 +1,17 @@
+Komiyomi is a tracker-first anime and manga app. Discover titles with your tracker, then read or watch them with the extensions you choose.
+
+<h3>Features</h3>
+<ul>
+<li>Discover: Trending, This season, Popular, Upcoming, airing calendar and recommendations.</li>
+<li>Search your tracker's catalog and open rich title pages.</li>
+<li>Read / Watch finds the title in your installed extensions; tracker progress syncs automatically.</li>
+<li>Trackers: AniList, MyAnimeList, Kitsu, Shikimori, Bangumi, Simkl, MangaUpdates, MangaBaka, Hikka, Komga, Kavita, Suwayomi, Jellyfin.</li>
+<li>Player built on mpv with subtitles, audio tracks, picture-in-picture and custom buttons.</li>
+<li>Manga reader with paged, webtoon and vertical modes.</li>
+<li>Library with categories, filters, downloads, updates and history.</li>
+<li>Local files, backups (including Google Drive) and restore from Mihon, Aniyomi and TachiyomiSY backups.</li>
+</ul>
+
+Komiyomi includes no sources and no extension repositories.
+
+Based on Aniyomi, with features from Mihon and TachiyomiSY. Licensed under Apache-2.0.

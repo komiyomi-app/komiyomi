@@ -1,0 +1,19 @@
+import kotlin.Boolean;
+
+-- Ported from TachiyomiSY data/src/main/sqldelight/tachiyomi/data/feed_saved_search.sq @ c66aa22 (C3).
+-- Discover "From your sources" feed: one row per source feed. saved_search NULL = Latest
+-- (or Popular when the source has no Latest). Komiyomi only uses global = 1 rows for now;
+-- the column is kept so TachiyomiSY backups map 1:1.
+
+CREATE TABLE komi_feed(
+    _id INTEGER NOT NULL PRIMARY KEY,
+    source INTEGER NOT NULL,
+    saved_search INTEGER,
+    global INTEGER AS Boolean NOT NULL,
+    feed_order INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY(saved_search) REFERENCES komi_saved_search (_id)
+    ON DELETE CASCADE
+);
+
+CREATE INDEX komi_feed_saved_search_index ON komi_feed(saved_search);
+

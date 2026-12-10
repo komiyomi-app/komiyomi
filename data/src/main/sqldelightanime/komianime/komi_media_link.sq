@@ -1,0 +1,40 @@
+-- Komiyomi: links a tracker title (e.g. an AniList id) to the local library entry the user picked.
+CREATE TABLE komi_media_link(
+    _id INTEGER NOT NULL PRIMARY KEY,
+    tracker_id INTEGER NOT NULL,
+    remote_id INTEGER NOT NULL,
+    anime_id INTEGER NOT NULL,
+    source_id INTEGER NOT NULL,
+    created_at INTEGER NOT NULL,
+    UNIQUE (tracker_id, remote_id) ON CONFLICT REPLACE,
+    FOREIGN KEY(anime_id) REFERENCES animes (_id)
+    ON DELETE CASCADE
+);
+
+CREATE INDEX komi_media_link_anime_id_index ON komi_media_link(anime_id);
+
+getByRemoteId:
+SELECT tracker_id, remote_id, anime_id, source_id
+FROM komi_media_link
+WHERE tracker_id = :trackerId AND remote_id = :remoteId;
+
+getByEntryId:
+SELECT tracker_id, remote_id, anime_id, source_id
+FROM komi_media_link
+WHERE anime_id = :entryId;
+
+-- Links of entries that are in the library, newest first (K15 "For you").
+getFavoriteLinks:
+SELECT L.tracker_id, L.remote_id, L.anime_id, L.source_id
+FROM komi_media_link L
+JOIN animes ENT ON ENT._id = L.anime_id
+WHERE L.tracker_id = :trackerId AND ENT.favorite = 1
+ORDER BY L.created_at DESC;
+
+upsert:
+INSERT INTO komi_media_link(tracker_id, remote_id, anime_id, source_id, created_at)
+VALUES (:trackerId, :remoteId, :entryId, :sourceId, :createdAt);
+
+deleteByRemoteId:
+DELETE FROM komi_media_link
+WHERE tracker_id = :trackerId AND remote_id = :remoteId;
