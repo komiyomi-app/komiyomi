@@ -445,7 +445,8 @@ class ReaderActivity : BaseActivity() {
             }
 
             val onDismissRequest = viewModel::closeDialog
-            when (state.dialog) {
+            val saveWithPermission = komiyomi.util.rememberSaveWithStoragePermission() // KOMI
+            when (val dialog = state.dialog) { // KOMI: named for the page below
                 is ReaderViewModel.Dialog.Loading -> {
                     AlertDialog(
                         onDismissRequest = {},
@@ -498,7 +499,7 @@ class ReaderActivity : BaseActivity() {
                         onDismissRequest = onDismissRequest,
                         onSetAsCover = viewModel::setAsCover,
                         onShare = viewModel::shareImage,
-                        onSave = viewModel::saveImage,
+                        onSave = { saveWithPermission { viewModel.saveImage(dialog.page) } }, // KOMI
                     )
                 }
                 null -> {}

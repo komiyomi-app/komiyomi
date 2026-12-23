@@ -373,6 +373,7 @@ class AnimeScreen(
                         if (it == null) return@rememberLauncherForActivityResult
                         sm.editImage(context, it)
                     }
+                    val saveWithPermission = komiyomi.util.rememberSaveWithStoragePermission() // KOMI
                     AnimeImagesDialog(
                         anime = anime!!,
                         snackbarHostState = sm.snackbarHostState,
@@ -380,7 +381,7 @@ class AnimeScreen(
                         isCustomCover = remember(anime) { anime!!.hasCustomCover() },
                         isCustomBackground = remember(anime) { anime!!.hasCustomBackground() },
                         onShareClick = { sm.shareImage(context) },
-                        onSaveClick = { sm.saveImage(context) },
+                        onSaveClick = { saveWithPermission { sm.saveImage(context) } }, // KOMI
                         onEditClick = {
                             when (it) {
                                 EditCoverAction.EDIT -> getContent.launch("image/*")

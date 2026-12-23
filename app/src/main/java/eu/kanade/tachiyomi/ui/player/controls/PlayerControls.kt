@@ -98,6 +98,7 @@ fun PlayerControls(
     modifier: Modifier = Modifier,
 ) {
     val spacing = MaterialTheme.padding
+    val saveWithPermission = komiyomi.util.rememberSaveWithStoragePermission() // KOMI
     val playerPreferences = remember { Injekt.get<PlayerPreferences>() }
     val gesturePreferences = remember { Injekt.get<GesturePreferences>() }
     val audioPreferences = remember { Injekt.get<AudioPreferences>() }
@@ -628,7 +629,12 @@ fun PlayerControls(
             cachePath = viewModel.cachePath,
             onSetAsArt = viewModel::setAsArt,
             onShare = { viewModel.shareImage(it, viewModel.pos.value.toInt()) },
-            onSave = { viewModel.saveImage(it, viewModel.pos.value.toInt()) },
+            // KOMI --> ask for storage permission on Android 9 and below
+            onSave = { image ->
+                val pos = viewModel.pos.value.toInt()
+                saveWithPermission { viewModel.saveImage(image, pos) }
+            },
+            // KOMI <--
             takeScreenshot = viewModel::takeScreenshot,
             onDismissScreenshot = {
                 viewModel.showSheet(Sheets.None)

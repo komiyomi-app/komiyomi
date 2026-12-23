@@ -813,9 +813,10 @@ class ReaderViewModel @JvmOverloads constructor(
      * Saves the image of this the selected page on the pictures directory and notifies the UI of the result.
      * There's also a notification to allow sharing the image somewhere else or deleting it.
      */
-    fun saveImage() {
-        val page = (state.value.dialog as? Dialog.PageActions)?.page
-        if (page?.status != Page.State.READY) return
+    // KOMI --> take the page, so saving still works after a permission prompt closed the dialog
+    fun saveImage(page: ReaderPage) {
+        if (page.status != Page.State.READY) return
+    // KOMI <--
         val manga = manga ?: return
 
         val context = Injekt.get<Application>()
