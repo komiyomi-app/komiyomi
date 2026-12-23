@@ -35,6 +35,10 @@ class NetworkHelper(
         if (preferences.verboseLogging().get()) {
             val httpLoggingInterceptor = HttpLoggingInterceptor().apply {
                 level = HttpLoggingInterceptor.Level.HEADERS
+                // KOMI --> keep login data out of the log ("auth" is Hikka, "X-API-Token" is SyncYomi)
+                listOf("Authorization", "Proxy-Authorization", "Cookie", "Set-Cookie", "auth", "X-API-Token")
+                    .forEach(::redactHeader)
+                // KOMI <--
             }
             builder.addNetworkInterceptor(httpLoggingInterceptor)
         }
