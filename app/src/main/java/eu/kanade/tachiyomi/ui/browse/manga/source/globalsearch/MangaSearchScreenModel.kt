@@ -189,9 +189,12 @@ abstract class MangaSearchScreenModel(
     private fun updateItems(items: PersistentMap<CatalogueSource, MangaSearchItemResult>) {
         mutableState.update {
             it.copy(
-                items = items
-                    .toSortedMap(sortComparator(items))
+                // KOMI --> port Mihon 2d8f007: keep sources that share a name and language
+                items = items.toList()
+                    .sortedWith(compareBy(sortComparator(items)) { it.first })
+                    .toMap()
                     .toPersistentMap(),
+                // KOMI <--
             )
         }
     }

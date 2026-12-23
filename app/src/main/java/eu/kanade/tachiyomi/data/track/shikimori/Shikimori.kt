@@ -17,6 +17,8 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import logcat.LogPriority
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
 import uy.kohesive.injekt.injectLazy
@@ -227,6 +229,9 @@ class Shikimori(id: Long) :
             val user = api.getCurrentUser()
             saveCredentials(user.toString(), oauth.accessToken)
         } catch (e: Throwable) {
+            // KOMI --> port Mihon f7f2945
+            logcat(LogPriority.ERROR, throwable = e) { "Failed to log in to Shikimori" }
+            // KOMI <--
             logout()
         }
     }

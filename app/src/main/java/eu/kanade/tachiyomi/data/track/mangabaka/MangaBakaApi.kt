@@ -1,4 +1,4 @@
-// Ported from Mihon app/src/main/java/eu/kanade/tachiyomi/data/track/mangabaka/MangaBakaApi.kt @ 0ea2a8a
+// Ported from Mihon app/src/main/java/eu/kanade/tachiyomi/data/track/mangabaka/MangaBakaApi.kt @ e432937
 package eu.kanade.tachiyomi.data.track.mangabaka
 
 import android.net.Uri
@@ -125,6 +125,7 @@ class MangaBakaApi(
                         remote_id = track.remote_id
                         title = additionalData.chooseBestTitle()
                         status = userData.getStatus()
+                        total_chapters = additionalData.finalChapter
                         score = userData.rating?.toDouble() ?: 0.0
                         started_reading_date = parseIsoDateAsLocalStartOfDay(userData.startDate) ?: 0
                         finished_reading_date = parseIsoDateAsLocalStartOfDay(userData.finishDate) ?: 0
@@ -211,6 +212,7 @@ class MangaBakaApi(
             }
             authors = item.authors.orEmpty()
             artists = item.artists.orEmpty()
+            total_chapters = item.finalChapter
         }
     }
 

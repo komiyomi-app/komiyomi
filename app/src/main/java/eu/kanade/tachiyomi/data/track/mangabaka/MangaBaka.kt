@@ -1,4 +1,4 @@
-// Ported from Mihon app/src/main/java/eu/kanade/tachiyomi/data/track/mangabaka/MangaBaka.kt @ 0ea2a8a
+// Ported from Mihon app/src/main/java/eu/kanade/tachiyomi/data/track/mangabaka/MangaBaka.kt @ e432937
 // KOMI: adapted from Metro DI to Injekt and to Aniyomi's MangaTracker interfaces.
 package eu.kanade.tachiyomi.data.track.mangabaka
 
@@ -121,6 +121,7 @@ class MangaBaka(id: Long) : BaseTracker(id, "MangaBaka"), MangaTracker, Deletabl
         track.copyPersonalFrom(remoteTrack)
         track.remote_id = remoteTrack.remote_id
         track.title = remoteTrack.title
+        track.total_chapters = remoteTrack.total_chapters
         return track
     }
 

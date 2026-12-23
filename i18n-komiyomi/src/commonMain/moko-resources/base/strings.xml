@@ -605,4 +605,5 @@
     <string name="download_group_downloading">%1$d · Downloading</string>
     <string name="download_group_waiting">%1$d · Waiting</string>
     <string name="download_group_error">%1$d · Error</string>
+    <string name="download_cbz_create_error">Couldn\'t create the CBZ file</string>
 </resources>

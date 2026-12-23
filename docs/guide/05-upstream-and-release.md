@@ -29,6 +29,10 @@ git diff 9741444 upstream/main -- path/to/file.kt
 - Build, run, test the main flows (Discover → Watch, reader, player, backup), then commit.
 - After a full catch-up, write the new Aniyomi commit you are based on here, in place of `9741444`.
 
+### Last checks
+- Aniyomi: no new commits after `9741444` (checked 2026-12-23).
+- Mihon: bug fixes checked and ported up to `e432937` (2026-12-16). Next time start from `git -C upstream/mihon log --oneline e432937..origin/main`.
+
 ### Pulling individual features from Mihon / TachiyomiSY
 They aren't remotes (different history). Port by hand — see [recipes](04-recipes.md#port-a-tachiyomisy--mihon-feature). Refresh the reference clones in `upstream/` with:
 ```bash

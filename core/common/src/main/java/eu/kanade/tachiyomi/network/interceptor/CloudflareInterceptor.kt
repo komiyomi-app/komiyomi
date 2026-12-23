@@ -63,7 +63,6 @@ class CloudflareInterceptor(
 
         var challengeFound = false
         var cloudflareBypassed = false
-        var isWebViewOutdated = false
 
         val origRequestUrl = originalRequest.url.toString()
         val headers = parseHeaders(originalRequest.headers)
@@ -109,9 +108,12 @@ class CloudflareInterceptor(
         latch.awaitFor30Seconds()
 
         executor.execute {
-            if (!cloudflareBypassed) {
-                isWebViewOutdated = webview?.isOutdated() == true
+            // KOMI --> port Mihon 9616200: toast on the main thread
+            if (!cloudflareBypassed && webview?.isOutdated() == true) {
+                // Prompt user to update WebView if it seems too outdated
+                context.toast(MR.strings.information_webview_outdated, Toast.LENGTH_LONG)
             }
+            // KOMI <--
 
             webview?.run {
                 stopLoading()
@@ -121,11 +123,6 @@ class CloudflareInterceptor(
 
         // Throw exception if we failed to bypass Cloudflare
         if (!cloudflareBypassed) {
-            // Prompt user to update WebView if it seems too outdated
-            if (isWebViewOutdated) {
-                context.toast(MR.strings.information_webview_outdated, Toast.LENGTH_LONG)
-            }
-
             throw CloudflareBypassException()
         }
     }

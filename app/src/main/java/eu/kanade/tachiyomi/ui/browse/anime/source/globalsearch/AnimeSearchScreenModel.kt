@@ -188,9 +188,12 @@ abstract class AnimeSearchScreenModel(
     private fun updateItems(items: PersistentMap<AnimeSource, AnimeSearchItemResult>) {
         mutableState.update {
             it.copy(
-                items = items
-                    .toSortedMap(sortComparator(items))
+                // KOMI --> port Mihon 2d8f007: keep sources that share a name and language
+                items = items.toList()
+                    .sortedWith(compareBy(sortComparator(items)) { it.first })
+                    .toMap()
                     .toPersistentMap(),
+                // KOMI <--
             )
         }
     }

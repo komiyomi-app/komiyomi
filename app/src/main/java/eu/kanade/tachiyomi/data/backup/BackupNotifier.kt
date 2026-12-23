@@ -86,6 +86,7 @@ class BackupNotifier(private val context: Context) {
         }
     }
 
+    @Synchronized // KOMI: port Mihon 780b4f6
     fun showRestoreProgress(
         content: String = "",
         progress: Int = 0,

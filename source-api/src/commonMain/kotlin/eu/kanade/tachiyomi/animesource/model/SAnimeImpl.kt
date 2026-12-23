@@ -9,7 +9,7 @@ class SAnimeImpl : SAnime {
 
     override lateinit var url: String
 
-    override lateinit var title: String
+    override var title: String = "" // KOMI: port Mihon 73c521f
 
     override var thumbnail_url: String? = null
 

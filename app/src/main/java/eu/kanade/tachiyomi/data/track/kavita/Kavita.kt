@@ -115,8 +115,10 @@ class Kavita(id: Long) : BaseTracker(id, "Kavita"), EnhancedMangaTracker, MangaT
             null
         }
 
-    fun loadOAuth() {
-        val oauth = OAuth()
+    // KOMI --> port Mihon 26358d5: keep logins, only (re)load the asked server
+    fun loadOAuth(apiUrl: String) {
+        val oauth = authentications ?: OAuth()
+        // KOMI <--
         for (id in 1..3) {
             val authentication = oauth.authentications[id - 1]
             val sourceId by lazy {
@@ -125,7 +127,10 @@ class Kavita(id: Long) : BaseTracker(id, "Kavita"), EnhancedMangaTracker, MangaT
                 (0..7).map { bytes[it].toLong() and 0xff shl 8 * (7 - it) }
                     .reduce(Long::or) and Long.MAX_VALUE
             }
-            val preferences = (sourceManager.get(sourceId) as ConfigurableSource).sourcePreferences()
+            // KOMI --> port Mihon 26358d5
+            val source = sourceManager.get(sourceId) as? ConfigurableSource ?: continue
+            val preferences = source.sourcePreferences()
+            // KOMI <--
 
             val prefApiUrl = preferences.getString("APIURL", "")
             val prefApiKey = preferences.getString("APIKEY", "")
@@ -133,6 +138,7 @@ class Kavita(id: Long) : BaseTracker(id, "Kavita"), EnhancedMangaTracker, MangaT
                 // Source not configured. Skip
                 continue
             }
+            if (prefApiUrl != apiUrl) continue // KOMI: port Mihon 26358d5
 
             val token = api.getNewToken(apiUrl = prefApiUrl, apiKey = prefApiKey)
             if (token.isNullOrEmpty()) {

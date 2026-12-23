@@ -22,5 +22,8 @@ data class MALAnime(
 
 @Serializable
 data class MALAnimeCovers(
-    val large: String = "",
+    // KOMI --> port Mihon 09a6840
+    val large: String? = null,
+    val medium: String? = null,
+    // KOMI <--
 )
