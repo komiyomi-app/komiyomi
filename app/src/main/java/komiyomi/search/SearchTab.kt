@@ -156,7 +156,10 @@ data object SearchTab : Tab {
                     trailingIcon = {
                         if (state.query.isNotEmpty()) {
                             IconButton(onClick = { screenModel.setQuery("") }) {
-                                Icon(Icons.Outlined.Close, contentDescription = null)
+                                Icon(
+                                    Icons.Outlined.Close,
+                                    contentDescription = stringResource(KMR.strings.action_clear_search),
+                                )
                             }
                         }
                     },

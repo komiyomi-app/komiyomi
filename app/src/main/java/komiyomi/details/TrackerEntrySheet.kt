@@ -96,7 +96,7 @@ fun TrackerEntrySheet(
                     haptics.tick()
                     progress = (progress - 1).coerceAtLeast(0)
                 }) {
-                    Icon(Icons.Outlined.Remove, contentDescription = null)
+                    Icon(Icons.Outlined.Remove, contentDescription = stringResource(KMR.strings.action_progress_down))
                 }
                 OutlinedTextField(
                     value = progress.toString(),
@@ -112,7 +112,7 @@ fun TrackerEntrySheet(
                     haptics.tick()
                     progress = (progress + 1).coerceAtMost(max)
                 }) {
-                    Icon(Icons.Outlined.Add, contentDescription = null)
+                    Icon(Icons.Outlined.Add, contentDescription = stringResource(KMR.strings.action_progress_up))
                 }
                 Text(
                     text = "/ ${total ?: "?"}",

@@ -307,6 +307,7 @@
     <string name="feed_section">From your sources</string>
     <string name="feed_section_summary">Rows of new titles from sources you pick, shown after the other Discover rows</string>
     <string name="feed_add">Add feed</string>
+    <string name="feed_delete">Remove the feed \"%1$s\"?</string>
     <string name="feed_limit">Up to %1$d feeds</string>
     <string name="feed_pick_source">Pick a source</string>
     <string name="feed_no_sources">No sources yet. Install extensions first.</string>
@@ -611,4 +612,14 @@
     <string name="track_login_success">Logged in to %1$s</string>
     <string name="track_login_failed">Couldn\'t log in to %1$s. Try again.</string>
     <string name="track_login_not_started">%1$s login expired or wasn\'t started here. Start it again from the app.</string>
+
+    <!-- Safety hints -->
+    <string name="pref_sync_server_http_warning">This address uses http, so your key and library are sent without encryption. Use https if your server supports it.</string>
+    <string name="backup_private_warning">This backup will hold your logins and isn\'t encrypted. Anyone with the file can use your accounts.</string>
+
+    <!-- Icon button names for screen readers -->
+    <string name="action_move_up">Move up</string>
+    <string name="action_progress_down">One less</string>
+    <string name="action_progress_up">One more</string>
+    <string name="action_clear_search">Clear search</string>
 </resources>

@@ -30,6 +30,8 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.i18n.stringResource
 
 /**
  * The one top bar for Discover, Library, Extensions, Categories and the other Anime/Manga screens.
@@ -62,7 +64,10 @@ fun KomiTabbedHeader(
             ) {
                 if (navigateUp != null) {
                     IconButton(onClick = navigateUp) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = null)
+                        Icon(
+                            Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = stringResource(MR.strings.action_bar_up_description),
+                        )
                     }
                 }
                 Box(Modifier.weight(1f)) { KomiTabTitle(title) }

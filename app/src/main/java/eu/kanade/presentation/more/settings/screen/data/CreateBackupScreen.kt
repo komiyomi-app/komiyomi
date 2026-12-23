@@ -123,6 +123,14 @@ class CreateBackupScreen : Screen() {
                     }
                 }
 
+                // KOMI --> the file isn't encrypted: say so when it will hold logins
+                if (state.options.privateSettings && (state.options.appSettings || state.options.sourceSettings)) {
+                    item {
+                        WarningBanner(KMR.strings.backup_private_warning)
+                    }
+                }
+                // KOMI <--
+
                 item {
                     SectionCard(MR.strings.label_extensions) {
                         Options(BackupOptions.extensionOptions, state, model)

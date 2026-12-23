@@ -34,7 +34,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -105,6 +107,23 @@ private fun SectionsList(
     state: DiscoverCustomizeScreenModel.State,
     screenModel: DiscoverCustomizeScreenModel,
 ) {
+    var toDelete by remember { mutableStateOf<Pair<KomiFeed, String>?>(null) }
+    toDelete?.let { (feed, title) ->
+        AlertDialog(
+            onDismissRequest = { toDelete = null },
+            text = { Text(stringResource(KMR.strings.feed_delete, title)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    screenModel.delete(feed)
+                    toDelete = null
+                }) { Text(stringResource(MR.strings.action_delete)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { toDelete = null }) { Text(stringResource(MR.strings.action_cancel)) }
+            },
+        )
+    }
+
     Column(Modifier.padding(horizontal = 24.dp)) {
         Text(
             text = stringResource(KMR.strings.discover_customize),
@@ -151,10 +170,13 @@ private fun SectionsList(
                         Row {
                             if (index > 0) {
                                 IconButton(onClick = { screenModel.moveUp(index) }) {
-                                    Icon(Icons.Outlined.ArrowUpward, contentDescription = null)
+                                    Icon(
+                                        Icons.Outlined.ArrowUpward,
+                                        contentDescription = stringResource(KMR.strings.action_move_up),
+                                    )
                                 }
                             }
-                            IconButton(onClick = { screenModel.delete(row.feed) }) {
+                            IconButton(onClick = { toDelete = row.feed to row.title }) {
                                 Icon(
                                     Icons.Outlined.Delete,
                                     contentDescription = stringResource(MR.strings.action_delete),

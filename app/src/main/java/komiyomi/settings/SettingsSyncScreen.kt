@@ -101,20 +101,28 @@ object SettingsSyncScreen : SearchableSettings {
     @Composable
     private fun syncYomiGroup(prefs: SyncPreferences): Preference.PreferenceGroup {
         val apiKey by prefs.clientAPIKey.collectAsState()
+        val host by prefs.clientHost.collectAsState()
+        // http still works: home servers often have nothing else
+        val notEncrypted = host.trim().startsWith("http://", ignoreCase = true)
         return Preference.PreferenceGroup(
             title = stringResource(KMR.strings.sync_service_syncyomi),
-            preferenceItems = persistentListOf(
+            preferenceItems = listOfNotNull(
                 Preference.PreferenceItem.EditTextPreference(
                     preference = prefs.clientHost,
                     title = stringResource(KMR.strings.pref_sync_server),
                 ),
+                if (notEncrypted) {
+                    Preference.PreferenceItem.InfoPreference(stringResource(KMR.strings.pref_sync_server_http_warning))
+                } else {
+                    null
+                },
                 Preference.PreferenceItem.EditTextPreference(
                     preference = prefs.clientAPIKey,
                     title = stringResource(KMR.strings.pref_sync_api_key),
                     // never show the key itself
                     subtitle = if (apiKey.isBlank()) null else "••••••••",
                 ),
-            ),
+            ).toImmutableList(),
         )
     }
 

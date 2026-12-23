@@ -91,7 +91,7 @@ fun SourceMatchSheet(
                                 onSubmitQuery()
                             },
                         ) {
-                            Icon(Icons.Outlined.Search, contentDescription = null)
+                            Icon(Icons.Outlined.Search, contentDescription = stringResource(KMR.strings.label_search))
                         }
                     },
                     shape = CircleShape,
