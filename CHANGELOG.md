@@ -12,6 +12,8 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-23
+
 ### Added
 
 - WebView: sites fill the screen, with a status bar in the site's colour, a loading cover and all controls in a bottom panel behind a floating button.
