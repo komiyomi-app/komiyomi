@@ -86,6 +86,7 @@ fun MangaExtensionScreen(
     onUpdateExtension: (MangaExtension.Installed) -> Unit,
     onTrustExtension: (MangaExtension.Untrusted) -> Unit,
     onOpenExtension: (MangaExtension.Installed) -> Unit,
+    onBrowseExtension: (MangaExtension.Installed) -> Unit, // KOMI
     onClickUpdateAll: () -> Unit,
     onRefresh: () -> Unit,
 ) {
@@ -128,6 +129,7 @@ fun MangaExtensionScreen(
                     onUpdateExtension = onUpdateExtension,
                     onTrustExtension = onTrustExtension,
                     onOpenExtension = onOpenExtension,
+                    onBrowseExtension = onBrowseExtension, // KOMI
                     onClickUpdateAll = onClickUpdateAll,
                 )
             }
@@ -147,6 +149,7 @@ private fun ExtensionContent(
     onUpdateExtension: (MangaExtension.Installed) -> Unit,
     onTrustExtension: (MangaExtension.Untrusted) -> Unit,
     onOpenExtension: (MangaExtension.Installed) -> Unit,
+    onBrowseExtension: (MangaExtension.Installed) -> Unit, // KOMI
     onClickUpdateAll: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -224,7 +227,7 @@ private fun ExtensionContent(
                     onClickItem = {
                         when (it) {
                             is MangaExtension.Available -> onInstallExtension(it)
-                            is MangaExtension.Installed -> onOpenExtension(it)
+                            is MangaExtension.Installed -> onBrowseExtension(it) // KOMI: the gear opens settings
                             is MangaExtension.Untrusted -> {
                                 trustState = it
                             }

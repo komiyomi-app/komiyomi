@@ -90,6 +90,7 @@ fun AnimeExtensionScreen(
     onUpdateExtension: (AnimeExtension.Installed) -> Unit,
     onTrustExtension: (AnimeExtension.Untrusted) -> Unit,
     onOpenExtension: (AnimeExtension.Installed) -> Unit,
+    onBrowseExtension: (AnimeExtension.Installed) -> Unit, // KOMI
     onClickUpdateAll: () -> Unit,
     onRefresh: () -> Unit,
 ) {
@@ -132,6 +133,7 @@ fun AnimeExtensionScreen(
                     onUpdateExtension = onUpdateExtension,
                     onTrustExtension = onTrustExtension,
                     onOpenExtension = onOpenExtension,
+                    onBrowseExtension = onBrowseExtension, // KOMI
                     onClickUpdateAll = onClickUpdateAll,
                 )
             }
@@ -151,6 +153,7 @@ private fun AnimeExtensionContent(
     onUpdateExtension: (AnimeExtension.Installed) -> Unit,
     onTrustExtension: (AnimeExtension.Untrusted) -> Unit,
     onOpenExtension: (AnimeExtension.Installed) -> Unit,
+    onBrowseExtension: (AnimeExtension.Installed) -> Unit, // KOMI
     onClickUpdateAll: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -228,7 +231,7 @@ private fun AnimeExtensionContent(
                     onClickItem = {
                         when (it) {
                             is AnimeExtension.Available -> onInstallExtension(it)
-                            is AnimeExtension.Installed -> onOpenExtension(it)
+                            is AnimeExtension.Installed -> onBrowseExtension(it) // KOMI: the gear opens settings
                             is AnimeExtension.Untrusted -> {
                                 trustState = it
                             }

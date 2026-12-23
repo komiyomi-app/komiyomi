@@ -81,6 +81,7 @@ Other title-page actions:
 - The **player** (mpv) supports subtitles, audio tracks, quality, picture-in-picture, external players and custom buttons (**Settings → Player**).
 
 ## 7. Sources (Extensions → Sources)
+- In **Extensions → Installed**, **tap an extension** to browse it (pick a source if it has several); the **gear** opens its page.
 - In an extension's page, **tap a source** to browse it; the **gear** opens its settings and the **switch** turns it on or off.
 - **Long-press a source** → **Source settings** (hide it from global search and matching, skip it in library updates) or **Categories**.
 - In a source's browse screen, the **filter sheet** can save searches as chips (long-press a chip to delete it).

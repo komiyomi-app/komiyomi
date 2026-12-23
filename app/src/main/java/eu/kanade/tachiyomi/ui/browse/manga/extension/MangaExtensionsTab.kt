@@ -19,10 +19,13 @@ import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.TabContent
 import eu.kanade.tachiyomi.extension.manga.model.MangaExtension
 import eu.kanade.tachiyomi.ui.browse.manga.extension.details.MangaExtensionDetailsScreen
+import eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreen
 import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import eu.kanade.tachiyomi.util.system.isPackageInstalled
+import komiyomi.extensions.KomiBrowseSource
 import komiyomi.extensions.KomiMangaRepoCards
 import komiyomi.extensions.batchadd.BatchAddScreen
+import komiyomi.extensions.komiBrowseExtension
 import komiyomi.extensions.komiFilterRepo
 import kotlinx.collections.immutable.persistentListOf
 import tachiyomi.i18n.MR
@@ -60,6 +63,11 @@ fun mangaExtensionsTab(
         ),
         content = { contentPadding, _ ->
             // KOMI --> C2: repo cards above the list; a tapped card shows only its extensions
+            val browseExtension = komiBrowseExtension(
+                isAnime = false,
+                onBrowse = { navigator.push(BrowseMangaSourceScreen(it, null)) },
+                onOpenSettings = { navigator.push(MangaExtensionDetailsScreen(it)) },
+            )
             Column {
                 KomiMangaRepoCards(items = state.items, selected = komiRepo, onSelect = { komiRepo = it })
                 MangaExtensionScreen(
@@ -95,6 +103,12 @@ fun mangaExtensionsTab(
                     },
                     onInstallExtension = extensionsScreenModel::installExtension,
                     onOpenExtension = { navigator.push(MangaExtensionDetailsScreen(it.pkgName)) },
+                    onBrowseExtension = { extension ->
+                        browseExtension(
+                            extension.pkgName,
+                            extension.sources.map { KomiBrowseSource(it.id, it.name, it.lang) },
+                        )
+                    },
                     onTrustExtension = { extensionsScreenModel.trustExtension(it) },
                     onUninstallExtension = { extensionsScreenModel.uninstallExtension(it) },
                     onUpdateExtension = extensionsScreenModel::updateExtension,
