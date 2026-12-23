@@ -33,6 +33,7 @@ class MangaBaka(id: Long) : BaseTracker(id, "MangaBaka"), MangaTracker, Deletabl
 
     // KOMI: kept here instead of TrackPreferences to avoid touching an upstream file
     private val scorePreference by lazy { preferenceStore.getString("mangabaka_score_type", STEP_1) }
+    private val defaultStatusPreference by lazy { preferenceStore.getString("mangabaka_default_status", PREF_PTR) }
 
     override fun getLogo(): Int = R.drawable.brand_mangabaka
 
@@ -99,7 +100,7 @@ class MangaBaka(id: Long) : BaseTracker(id, "MangaBaka"), MangaTracker, Deletabl
             update(track)
         } else {
             // Set default fields if it's not found in the list
-            track.status = if (hasReadChapters) READING else PLAN_TO_READ
+            track.status = if (hasReadChapters) READING else getDefaultStatus()
             track.score = 0.0
 
             api.addLibManga(track)
@@ -133,6 +134,7 @@ class MangaBaka(id: Long) : BaseTracker(id, "MangaBaka"), MangaTracker, Deletabl
             interceptor.setAuth(oauth)
             val currentUser = api.getCurrentUser()
             scorePreference.set(scoreTypeFor(currentUser.ratingSteps))
+            storeDefaultStatus(currentUser.libraryDefaultStatus)
             // KOMI: Aniyomi stores the display name as the credential username
             saveCredentials(
                 currentUser.nickname ?: currentUser.preferredUsername ?: currentUser.id,
@@ -167,6 +169,16 @@ class MangaBaka(id: Long) : BaseTracker(id, "MangaBaka"), MangaTracker, Deletabl
         api.deleteLibManga(track)
     }
 
+    private fun getDefaultStatus(): Long = when (defaultStatusPreference.get()) {
+        PREF_CONSIDERING -> CONSIDERING
+        else -> PLAN_TO_READ
+    }
+
+    private fun storeDefaultStatus(defaultStatus: String?) = when (defaultStatus?.lowercase()) {
+        PREF_CONSIDERING -> defaultStatusPreference.set(PREF_CONSIDERING)
+        else -> defaultStatusPreference.set(PREF_PTR)
+    }
+
     private fun scoreTypeFor(ratingSteps: Int): String = when (ratingSteps) {
         1 -> STEP_1
         5 -> STEP_5
@@ -193,6 +205,9 @@ class MangaBaka(id: Long) : BaseTracker(id, "MangaBaka"), MangaTracker, Deletabl
         const val PLAN_TO_READ = 5L
         const val REREADING = 6L
         const val CONSIDERING = 7L
+
+        const val PREF_CONSIDERING = "considering"
+        const val PREF_PTR = "plan_to_read"
 
         const val STEP_1 = "STEP_1"
         const val STEP_5 = "STEP_5"

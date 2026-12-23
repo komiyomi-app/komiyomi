@@ -1,4 +1,4 @@
-// Ported from Mihon app/src/main/java/eu/kanade/tachiyomi/data/track/mangabaka/dto/MangaBakaUserProfile.kt @ 0ea2a8a
+// Ported from Mihon app/src/main/java/eu/kanade/tachiyomi/data/track/mangabaka/dto/MangaBakaUserProfile.kt @ e432937
 package eu.kanade.tachiyomi.data.track.mangabaka.dto
 
 import kotlinx.serialization.SerialName
@@ -18,4 +18,6 @@ data class MangaBakaUserProfile(
     val nickname: String?,
     @SerialName("preferred_username")
     val preferredUsername: String?,
+    @SerialName("library_default_state")
+    val libraryDefaultStatus: String? = null,
 )
