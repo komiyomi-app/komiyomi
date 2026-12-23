@@ -115,7 +115,6 @@ When porting an SY feature, reuse SY's ProtoNumber (600s/800s). Komiyomi-only fi
 ## Known gaps
 Things that are not finished yet. Remove a line when it is done.
 - **Own OAuth apps partly registered** (AniList, MangaBaka, Hikka and Google Drive release client done). Paste the rest into `komiyomi/KomiyomiLinks.kt` — steps in [guide 7](07-accounts-and-publishing.md#1-tracker-logins-oauth-apps). Drive sync sign-in not yet tried on a device. Until then MAL, Shikimori, Bangumi and Simkl fall back to Aniyomi's apps.
-- **Privacy policy and terms** are live at `https://komiyomi-app.github.io`, but the app doesn't link to them yet (`KomiyomiLinks.PRIVACY_POLICY_URL` / `TERMS_URL` are unused; About screen is the natural place).
 - **Backup restore** not yet tried with real Mihon / Aniyomi / TachiyomiSY files; Drive backup on one phone → restore on another not yet tried.
 - **Move library to another tracker** (Quick settings, `komiyomi/tracking/KomiTrackerSwitch.kt`) not yet tried on a real library; moving to AniList needs the AniList login above.
 - Optional: F-Droid / IzzyOnDroid ([guide 7 §3](07-accounts-and-publishing.md#3-app-stores-f-droid-and-izzyondroid-optional-for-later)).
