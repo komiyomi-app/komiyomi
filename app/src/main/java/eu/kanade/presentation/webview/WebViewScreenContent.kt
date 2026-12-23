@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.core.net.toUri
 import com.kevinnzou.web.AccompanistWebChromeClient
 import com.kevinnzou.web.AccompanistWebViewClient
@@ -28,6 +29,7 @@ import eu.kanade.tachiyomi.util.system.getHtml
 import eu.kanade.tachiyomi.util.system.setDefaultSettings
 import komiyomi.webview.KomiWebBlocker
 import komiyomi.webview.KomiWebViewFrame
+import komiyomi.webview.readSiteColor
 import kotlinx.coroutines.launch
 import tachiyomi.i18n.komiyomi.KMR
 import tachiyomi.presentation.core.i18n.stringResource
@@ -54,6 +56,7 @@ fun WebViewScreenContent(
     val blocker = remember { KomiWebBlocker(url, headers) }
     val snackbarHostState = remember { SnackbarHostState() }
     var pageShown by remember { mutableStateOf(false) }
+    var siteColor by remember { mutableStateOf<Color?>(null) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
 
     val blockedUrl = blocker.blockedUrl
@@ -96,6 +99,7 @@ fun WebViewScreenContent(
                 blocker.onPageShown()
                 // Also called for an address that only redirects, before the real page has loaded
                 if (view.progress == 100) pageShown = true
+                view.readSiteColor { siteColor = it }
                 // KOMI <--
                 scope.launch {
                     val html = view.getHtml()
@@ -120,6 +124,7 @@ fun WebViewScreenContent(
                 super.onPageCommitVisible(view, url)
                 blocker.onPageShown()
                 pageShown = true
+                view.readSiteColor { siteColor = it }
             }
 
             override fun shouldInterceptRequest(
@@ -140,6 +145,7 @@ fun WebViewScreenContent(
         title = state.pageTitle ?: initialTitle,
         currentUrl = currentUrl,
         pageShown = pageShown,
+        siteColor = siteColor,
         progress = when (val loadingState = state.loadingState) {
             is LoadingState.Initializing -> 0f
             is LoadingState.Loading -> loadingState.progress

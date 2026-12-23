@@ -92,7 +92,7 @@ Other title-page actions:
 - **Settings → Data and storage → Remove leftover titles** deletes titles that aren't in your library and have no progress (left over from browsing and changing sources).
 
 ### WebView: full screen, ads and redirects
-A site opened in the WebView fills the screen. While it first loads, a Komiyomi cover hides it (**✕** closes it); after that, a thin line at the top shows when a page is loading.
+A site opened in the WebView fills the screen, and the status bar takes the site's colour. While it first loads, a Komiyomi cover hides it (**✕** closes it); after that, a thin line at the top shows when a page is loading.
 
 Tap the **floating button** for the controls: close, back, forward, refresh, share, open in browser and clear cookies. Drag the button if it covers something. Tap the site or go back to hide the controls. The web address is in the panel: check it before typing a password.
 

@@ -58,6 +58,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
@@ -88,6 +89,7 @@ private val BUTTON_MARGIN = 16.dp
  * in a bottom panel behind a floating button. A cover hides the page until it first appears.
  *
  * @param pageShown the first page is on screen, so the cover can go.
+ * @param siteColor colour for the status bar, or null while unknown.
  * @param progress loading progress, or null when nothing is loading.
  * @param webView the page itself; must use the given modifier.
  */
@@ -96,6 +98,7 @@ fun KomiWebViewFrame(
     title: String?,
     currentUrl: String,
     pageShown: Boolean,
+    siteColor: Color?,
     progress: Float?,
     showCloudflareHelp: Boolean,
     navigator: WebViewNavigator,
@@ -116,67 +119,70 @@ fun KomiWebViewFrame(
         coverTimedOut = true
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .windowInsetsPadding(WindowInsets.safeDrawing),
-    ) {
-        webView(Modifier.fillMaxSize())
+    val background = MaterialTheme.colorScheme.background
+    Box(Modifier.fillMaxSize().background(background)) {
+        KomiStatusBarStrip(color = siteColor?.takeUnless { covered } ?: background)
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.safeDrawing),
+        ) {
+            webView(Modifier.fillMaxSize())
 
-        if (progress != null && !covered) {
-            LinearProgressIndicator(
-                progress = { progress },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(3.dp)
-                    .align(Alignment.TopCenter),
-            )
-        }
-
-        if (panelOpen) {
-            // Registered only while open, so it comes after (and wins over) the WebView's own handler
-            BackHandler { panelOpen = false }
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .pointerInput(Unit) { detectTapGestures { panelOpen = false } },
-            )
-        }
-
-        ControlsButton(
-            visible = !panelOpen && !covered,
-            badge = showCloudflareHelp,
-            onClick = { panelOpen = true },
-        )
-
-        Column(Modifier.align(Alignment.BottomCenter)) {
-            SnackbarHost(
-                hostState = snackbarHostState,
-                // Leave room for the button in its usual place
-                modifier = Modifier.padding(bottom = if (panelOpen) 0.dp else BUTTON_SIZE + BUTTON_MARGIN),
-            )
-            AnimatedVisibility(
-                visible = panelOpen,
-                enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
-                exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
-            ) {
-                ControlsPanel(
-                    title = title,
-                    currentUrl = currentUrl,
-                    showCloudflareHelp = showCloudflareHelp,
-                    navigator = navigator,
-                    blocker = blocker,
-                    onClose = onClose,
-                    onShare = onShare,
-                    onOpenInBrowser = onOpenInBrowser,
-                    onClearCookies = onClearCookies,
+            if (progress != null && !covered) {
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(3.dp)
+                        .align(Alignment.TopCenter),
                 )
             }
-        }
 
-        AnimatedVisibility(visible = covered, enter = EnterTransition.None, exit = fadeOut()) {
-            LoadingCover(url = currentUrl, onClose = onClose)
+            if (panelOpen) {
+                // Registered only while open, so it comes after (and wins over) the WebView's own handler
+                BackHandler { panelOpen = false }
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .pointerInput(Unit) { detectTapGestures { panelOpen = false } },
+                )
+            }
+
+            ControlsButton(
+                visible = !panelOpen && !covered,
+                badge = showCloudflareHelp,
+                onClick = { panelOpen = true },
+            )
+
+            Column(Modifier.align(Alignment.BottomCenter)) {
+                SnackbarHost(
+                    hostState = snackbarHostState,
+                    // Leave room for the button in its usual place
+                    modifier = Modifier.padding(bottom = if (panelOpen) 0.dp else BUTTON_SIZE + BUTTON_MARGIN),
+                )
+                AnimatedVisibility(
+                    visible = panelOpen,
+                    enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
+                    exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
+                ) {
+                    ControlsPanel(
+                        title = title,
+                        currentUrl = currentUrl,
+                        showCloudflareHelp = showCloudflareHelp,
+                        navigator = navigator,
+                        blocker = blocker,
+                        onClose = onClose,
+                        onShare = onShare,
+                        onOpenInBrowser = onOpenInBrowser,
+                        onClearCookies = onClearCookies,
+                    )
+                }
+            }
+
+            AnimatedVisibility(visible = covered, enter = EnterTransition.None, exit = fadeOut()) {
+                LoadingCover(url = currentUrl, onClose = onClose)
+            }
         }
     }
 }
