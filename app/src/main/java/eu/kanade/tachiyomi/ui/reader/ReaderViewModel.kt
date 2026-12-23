@@ -816,7 +816,7 @@ class ReaderViewModel @JvmOverloads constructor(
     // KOMI --> take the page, so saving still works after a permission prompt closed the dialog
     fun saveImage(page: ReaderPage) {
         if (page.status != Page.State.READY) return
-    // KOMI <--
+        // KOMI <--
         val manga = manga ?: return
 
         val context = Injekt.get<Application>()

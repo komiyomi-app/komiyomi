@@ -414,7 +414,12 @@ class AnimeDownloader(
             )
             // KOMI
             komiErrors.record(
-                true, download.source.name, download.anime.title, download.episode.name, error.message, error,
+                true,
+                download.source.name,
+                download.anime.title,
+                download.episode.name,
+                error.message,
+                error,
             )
         }
     }

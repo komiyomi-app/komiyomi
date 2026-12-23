@@ -457,7 +457,12 @@ class MangaDownloader(
             notifier.onError(error.message, download.chapter.name, download.manga.title, download.manga.id)
             // KOMI
             komiErrors.record(
-                false, download.source.name, download.manga.title, download.chapter.name, error.message, error,
+                false,
+                download.source.name,
+                download.manga.title,
+                download.chapter.name,
+                error.message,
+                error,
             )
         }
     }
