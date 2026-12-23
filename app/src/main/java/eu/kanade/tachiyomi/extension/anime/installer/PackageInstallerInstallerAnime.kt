@@ -22,11 +22,20 @@ class PackageInstallerInstallerAnime(private val service: Service) : InstallerAn
 
     private val packageActionReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            // KOMI --> port Mihon b1310da: ignore results from other install sessions
+            val reportedSessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
+            if (reportedSessionId != -1 && reportedSessionId != activeSession?.second) return
+            // KOMI <--
             when (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
                 PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                     val userAction = intent.getParcelableExtraCompat<Intent>(Intent.EXTRA_INTENT)
                     if (userAction == null) {
                         logcat(LogPriority.ERROR) { "Fatal error for $intent" }
+                        // KOMI --> port Mihon b1310da: drop the stuck session
+                        activeSession?.let { (_, sessionId) ->
+                            runCatching { packageInstaller.abandonSession(sessionId) }
+                        }
+                        // KOMI <--
                         continueQueue(InstallStep.Error)
                         return
                     }
