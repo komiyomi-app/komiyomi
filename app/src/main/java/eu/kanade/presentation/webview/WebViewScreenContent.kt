@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.kevinnzou.web.AccompanistWebViewClient
 import com.kevinnzou.web.LoadingState
 import com.kevinnzou.web.WebView
@@ -63,6 +64,8 @@ fun WebViewScreenContent(
 
     var currentUrl by remember { mutableStateOf(url) }
     var showCloudflareHelp by remember { mutableStateOf(false) }
+
+    val headersHost = remember { url.toUri().host } // KOMI: port Mihon 9d67e65 and its parent fix
 
     val webClient = remember {
         object : AccompanistWebViewClient() {
@@ -109,10 +112,20 @@ fun WebViewScreenContent(
                         return true
                     }
 
-                    // Continue with request, but with custom headers
-                    view?.loadUrl(it.url.toString(), headers)
+                    // KOMI --> only send source headers (may hold login data) to the source itself
+                    val target = it.url.toString()
+                    if (
+                        it.isForMainFrame &&
+                        it.url.host.equals(headersHost, ignoreCase = true) &&
+                        target.startsWith("http") &&
+                        target != view?.url
+                    ) {
+                        view?.loadUrl(target, headers)
+                        return true
+                    }
                 }
-                return super.shouldOverrideUrlLoading(view, request)
+                return false
+                // KOMI <--
             }
         }
     }
