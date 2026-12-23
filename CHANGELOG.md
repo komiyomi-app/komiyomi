@@ -12,6 +12,23 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 
+### Added
+
+- WebView: block ads and block redirects, with switches under the top bar.
+- Messages when a browser tracker login works or fails.
+- Warnings for sync servers without https and for backups that hold logins.
+
+### Improved
+
+- Removing a Discover feed asks first.
+- More icon buttons have names for screen readers.
+
+### Fixed
+
+- Security: links from websites can no longer log you out of a tracker or into someone else's account; Google Drive sign-in is protected the same way.
+- Security: other apps can no longer send fake results to the anime extension installer.
+- Security: source headers are only sent to the source's own site, the video helper server only answers this phone, and verbose logs hide login headers.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

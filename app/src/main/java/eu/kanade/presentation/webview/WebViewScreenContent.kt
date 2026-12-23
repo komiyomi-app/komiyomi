@@ -2,7 +2,9 @@ package eu.kanade.presentation.webview
 
 import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
+import android.os.Message
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -16,8 +18,13 @@ import androidx.compose.material.icons.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import com.kevinnzou.web.AccompanistWebChromeClient
 import com.kevinnzou.web.AccompanistWebViewClient
 import com.kevinnzou.web.LoadingState
 import com.kevinnzou.web.WebView
@@ -40,9 +48,12 @@ import eu.kanade.presentation.components.WarningBanner
 import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.util.system.getHtml
 import eu.kanade.tachiyomi.util.system.setDefaultSettings
+import komiyomi.webview.KomiWebBlocker
+import komiyomi.webview.KomiWebBlockerBar
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.komiyomi.KMR
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -65,13 +76,40 @@ fun WebViewScreenContent(
     var currentUrl by remember { mutableStateOf(url) }
     var showCloudflareHelp by remember { mutableStateOf(false) }
 
-    val headersHost = remember { url.toUri().host } // KOMI: port Mihon 9d67e65 and its parent fix
+    // KOMI --> ad and redirect blocking (also keeps source headers on the source's own site)
+    val blocker = remember { KomiWebBlocker(url, headers) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    var webViewRef by remember { mutableStateOf<WebView?>(null) }
+
+    val blockedUrl = blocker.blockedUrl
+    if (blockedUrl != null) {
+        val message = stringResource(KMR.strings.webview_blocked, blockedUrl.toUri().host ?: blockedUrl)
+        val open = stringResource(KMR.strings.webview_blocked_open)
+        LaunchedEffect(blockedUrl) {
+            val result = snackbarHostState.showSnackbar(message, open, duration = SnackbarDuration.Long)
+            if (result == SnackbarResult.ActionPerformed) webViewRef?.let { blocker.open(it, blockedUrl) }
+            blocker.onMessageGone(blockedUrl)
+        }
+    }
+
+    val chromeClient = remember {
+        object : AccompanistWebChromeClient() {
+            override fun onCreateWindow(
+                view: WebView,
+                isDialog: Boolean,
+                isUserGesture: Boolean,
+                resultMsg: Message,
+            ): Boolean = blocker.onCreateWindow(view, resultMsg)
+        }
+    }
+    // KOMI <--
 
     val webClient = remember {
         object : AccompanistWebViewClient() {
             override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
                 super.onPageStarted(view, url, favicon)
                 url?.let {
+                    blocker.onPageStarted(it) // KOMI
                     currentUrl = it
                     onUrlChange(it)
                 }
@@ -79,6 +117,7 @@ fun WebViewScreenContent(
 
             override fun onPageFinished(view: WebView, url: String?) {
                 super.onPageFinished(view, url)
+                blocker.onPageShown() // KOMI
                 scope.launch {
                     val html = view.getHtml()
                     showCloudflareHelp = "window._cf_chl_opt" in html || "Ray ID is" in html
@@ -97,36 +136,22 @@ fun WebViewScreenContent(
                 }
             }
 
-            override fun shouldOverrideUrlLoading(
-                view: WebView?,
-                request: WebResourceRequest?,
-            ): Boolean {
-                request?.let {
-                    // Don't attempt to open blobs as webpages
-                    if (it.url.toString().startsWith("blob:http")) {
-                        return false
-                    }
-
-                    // Ignore intents urls
-                    if (it.url.toString().startsWith("intent://")) {
-                        return true
-                    }
-
-                    // KOMI --> only send source headers (may hold login data) to the source itself
-                    val target = it.url.toString()
-                    if (
-                        it.isForMainFrame &&
-                        it.url.host.equals(headersHost, ignoreCase = true) &&
-                        target.startsWith("http") &&
-                        target != view?.url
-                    ) {
-                        view?.loadUrl(target, headers)
-                        return true
-                    }
-                }
-                return false
-                // KOMI <--
+            // KOMI --> see KomiWebBlocker
+            override fun onPageCommitVisible(view: WebView, url: String?) {
+                super.onPageCommitVisible(view, url)
+                blocker.onPageShown()
             }
+
+            override fun shouldInterceptRequest(
+                view: WebView,
+                request: WebResourceRequest,
+            ): WebResourceResponse? = blocker.interceptRequest(request)
+
+            override fun shouldOverrideUrlLoading(
+                view: WebView,
+                request: WebResourceRequest,
+            ): Boolean = blocker.onNavigate(view, request)
+            // KOMI <--
         }
     }
 
@@ -183,6 +208,8 @@ fun WebViewScreenContent(
                         },
                     )
 
+                    KomiWebBlockerBar(blocker, onReload = navigator::reload) // KOMI
+
                     if (showCloudflareHelp) {
                         Surface(
                             modifier = Modifier.padding(8.dp),
@@ -214,6 +241,7 @@ fun WebViewScreenContent(
                 }
             }
         },
+        snackbarHost = { SnackbarHost(snackbarHostState) }, // KOMI
     ) { contentPadding ->
         WebView(
             state = state,
@@ -223,6 +251,10 @@ fun WebViewScreenContent(
             navigator = navigator,
             onCreated = { webView ->
                 webView.setDefaultSettings()
+                // KOMI --> report pop-ups to onCreateWindow instead of replacing the page
+                webView.settings.setSupportMultipleWindows(true)
+                webViewRef = webView
+                // KOMI <--
 
                 // Debug mode (chrome://inspect/#devices)
                 if (BuildConfig.DEBUG &&
@@ -235,6 +267,13 @@ fun WebViewScreenContent(
                     webView.settings.userAgentString = it
                 }
             },
+            // KOMI -->
+            onDispose = {
+                webViewRef = null
+                blocker.closePopup()
+            },
+            chromeClient = chromeClient,
+            // KOMI <--
             client = webClient,
         )
     }

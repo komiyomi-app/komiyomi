@@ -622,4 +622,11 @@
     <string name="action_progress_down">One less</string>
     <string name="action_progress_up">One more</string>
     <string name="action_clear_search">Clear search</string>
+
+    <!-- WebView blocking -->
+    <string name="webview_block_ads">Block ads</string>
+    <string name="webview_block_ads_count">Block ads (%1$d)</string>
+    <string name="webview_block_redirects">Block redirects</string>
+    <string name="webview_blocked">Stopped a jump to %1$s</string>
+    <string name="webview_blocked_open">Open anyway</string>
 </resources>

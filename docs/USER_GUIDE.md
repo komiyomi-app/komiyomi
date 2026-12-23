@@ -90,6 +90,13 @@ Other title-page actions:
 - **Extension info:** **Update** shows when a newer version is in the repo; App info, Open repo and Copy package name are in `⋮`.
 - **Settings → Data and storage → Remove leftover titles** deletes titles that aren't in your library and have no progress (left over from browsing and changing sources).
 
+### WebView: ads and redirects
+When you open a site in the WebView, two switches sit under the top bar. A check mark means it is on. Both start on and are remembered for every site.
+- **Block ads:** stops known ad, pop-up and tracking services. The number is how many requests were stopped on this page. Changing it reloads the page.
+- **Block redirects:** stops pop-ups to other sites and jumps you didn't tap. A message names the site; tap **Open anyway** if you wanted it.
+
+If a site won't load, log in or play, turn one off and try again.
+
 ## 8. Notifications and widget
 - **Settings → Notifications:** get notified when a new episode airs for titles in your library, linked to AniList or MyAnimeList (off by default).
 - **Continue watching** and **Continue reading** home-screen widgets: add them from your launcher's widget picker.
