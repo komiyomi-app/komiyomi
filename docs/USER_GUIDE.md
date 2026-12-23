@@ -6,7 +6,7 @@ How to use the app. For a quick overview see the [README](../README.md); for bui
 1. **Pick a tracker** on the welcome screen. New to trackers? **AniList** is free and covers anime and manga. You can also **continue as a guest** and log in later in **Settings → Tracking**.
 2. **Log in** in the browser window that opens; you come back to the app automatically.
 3. Optional: **Import my list** adds your whole tracker list to the Library (also in **Settings → Tracking**).
-4. **Storage:** choose (or create) the Komiyomi folder. Downloads, backups and [local files](LOCAL_SOURCE.md) live there.
+4. **Storage:** an **automatic folder** is set up for you (Komiyomi's own folder, no permission needed; Android deletes it when the app is uninstalled). Tap **Custom folder** to pick your own instead (it survives an uninstall). Downloads, backups and [local files](LOCAL_SOURCE.md) live there. Change it later in **Settings → Data and storage**.
 
 ## 2. The five tabs
 | Tab | What it's for |
@@ -58,6 +58,7 @@ Other title-page actions:
 - **Colours from cover:** title pages take their colours from the cover. Turn it off in **Settings → Quick settings → Colours from cover**.
 - **Keep next ones downloaded:** **Settings → Quick settings** — after each library update, the next 2 episodes or chapters of what you're watching or reading (on AniList/MAL, or started if not tracked there) are downloaded. Respects "only on Wi-Fi".
 - **Download queue:** **Library → Downloads**. Downloads are grouped by source, then by title, with a count and a status (Downloading, Waiting or Error). Tap a source or title row to fold or unfold it. A row's **⋮** moves the whole group to the top or bottom, or cancels it. Drag a chapter or episode by its handle to reorder it inside its title. The queue comes back in the same order after a crash or a restart.
+- **Download errors:** **Library → Downloads →** bug icon (a dot means there are errors) opens the **Error log**: which title and chapter/episode failed, the error, and **Details** (where in the app it happened). Copy one entry or all to paste into a bug report.
 - **Offline edits:** changing a status, progress or score without internet saves it on the phone and sends it to AniList/MAL once you're online again.
 - **Because you liked…:** a Discover row with titles like one of your best-scored ones (it changes daily). "For you" now also works when your library is tracked on AniList without being added from Discover.
 - **My year:** **Library → ⋮ → Stats → 🎉** makes a picture of what you watched and read this year (top 3 titles, episodes, chapters, hours) to share. It uses the phone's own history, so no login is needed.
@@ -80,6 +81,7 @@ Other title-page actions:
 - The **player** (mpv) supports subtitles, audio tracks, quality, picture-in-picture, external players and custom buttons (**Settings → Player**).
 
 ## 7. Sources (Extensions → Sources)
+- In an extension's page, **tap a source** to browse it; the **gear** opens its settings and the **switch** turns it on or off.
 - **Long-press a source** → **Source settings** (hide it from global search and matching, skip it in library updates) or **Categories**.
 - In a source's browse screen, the **filter sheet** can save searches as chips (long-press a chip to delete it).
 - **Extensions `⋮` → Batch add:** paste one link per line to add many titles at once.

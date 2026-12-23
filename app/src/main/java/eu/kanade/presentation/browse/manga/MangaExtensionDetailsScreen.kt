@@ -79,6 +79,7 @@ fun MangaExtensionDetailsScreen(
     onClickClearCookies: () -> Unit,
     onClickUninstall: () -> Unit,
     onClickSource: (sourceId: Long) -> Unit,
+    onClickBrowseSource: (sourceId: Long) -> Unit = {}, // KOMI: tap a source row to browse it
     onClickIncognito: (Boolean) -> Unit,
     onClickUpdate: () -> Unit = {}, // KOMI
 ) {
@@ -177,6 +178,7 @@ fun MangaExtensionDetailsScreen(
             onClickSourcePreferences = onClickSourcePreferences,
             onClickUninstall = onClickUninstall,
             onClickSource = onClickSource,
+            onClickBrowseSource = onClickBrowseSource, // KOMI
             onClickIncognito = onClickIncognito,
         )
     }
@@ -193,6 +195,7 @@ private fun ExtensionDetails(
     onClickSourcePreferences: (sourceId: Long) -> Unit,
     onClickUninstall: () -> Unit,
     onClickSource: (sourceId: Long) -> Unit,
+    onClickBrowseSource: (sourceId: Long) -> Unit = {}, // KOMI: tap a source row to browse it
     onClickIncognito: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
@@ -239,6 +242,7 @@ private fun ExtensionDetails(
         incognito = incognitoMode,
         onIncognitoChange = onClickIncognito,
         onSourceClick = onClickSource,
+        onSourceBrowse = onClickBrowseSource,
         onSourcePreferences = onClickSourcePreferences,
         onAgeRatingClick = { showNsfwWarning = true },
         onUninstall = onClickUninstall,

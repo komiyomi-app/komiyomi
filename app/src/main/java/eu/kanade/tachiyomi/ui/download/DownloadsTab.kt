@@ -158,6 +158,7 @@ data object DownloadsTab : Tab {
                     },
                     navigateUp = navigator::pop,
                     actions = {
+                        komiyomi.download.KomiDownloadErrorsAction() // KOMI: Downloads → Error log
                         when (state.currentPage) {
                             0 -> AnimeActions(animeScreenModel, animeDownloadList)
                             1 -> MangaActions(mangaScreenModel, mangaDownloadList)

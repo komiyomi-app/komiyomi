@@ -61,6 +61,7 @@ fun KomiExtensionDetails(
     incognito: Boolean,
     onIncognitoChange: (Boolean) -> Unit,
     onSourceClick: (Long) -> Unit,
+    onSourceBrowse: (Long) -> Unit,
     onSourcePreferences: (Long) -> Unit,
     onAgeRatingClick: () -> Unit,
     onUninstall: () -> Unit,
@@ -150,7 +151,7 @@ fun KomiExtensionDetails(
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
-                            .clickable { onSourceClick(source.id) }
+                            .clickable { onSourceBrowse(source.id) }
                             .padding(start = 16.dp, end = 12.dp)
                             .height(56.dp),
                     ) {

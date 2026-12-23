@@ -108,6 +108,9 @@ class MangaDownloader(
      */
     private val notifier by lazy { MangaDownloadNotifier(context) }
 
+    // KOMI: Downloads → Error log
+    private val komiErrors by lazy { komiyomi.download.KomiDownloadErrors() }
+
     /**
      * The throttler used to control the download speed.
      */
@@ -269,6 +272,7 @@ class MangaDownloader(
             if (e is CancellationException) throw e
             logcat(LogPriority.ERROR, e)
             notifier.onError(e.message)
+            komiErrors.record(false, null, null, null, e.message, e) // KOMI
             stop()
         }
     }
@@ -346,6 +350,15 @@ class MangaDownloader(
                 download.manga.title,
                 download.manga.id,
             )
+            // KOMI -->
+            komiErrors.record(
+                false,
+                download.source.name,
+                download.manga.title,
+                download.chapter.name,
+                context.stringResource(AYMR.strings.download_insufficient_space),
+            )
+            // KOMI <--
             return
         }
 
@@ -441,6 +454,10 @@ class MangaDownloader(
             logcat(LogPriority.ERROR, error)
             download.status = MangaDownload.State.ERROR
             notifier.onError(error.message, download.chapter.name, download.manga.title, download.manga.id)
+            // KOMI
+            komiErrors.record(
+                false, download.source.name, download.manga.title, download.chapter.name, error.message, error,
+            )
         }
     }
 
@@ -500,6 +517,10 @@ class MangaDownloader(
             page.progress = 0
             page.status = Page.State.ERROR
             notifier.onError(e.message, download.chapter.name, download.manga.title, download.manga.id)
+            // KOMI -->
+            logcat(LogPriority.ERROR, e) { "Page ${page.number} of ${download.chapter.name} failed" }
+            komiErrors.record(false, download.source.name, download.manga.title, download.chapter.name, e.message, e)
+            // KOMI <--
         }
     }
 

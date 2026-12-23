@@ -45,6 +45,11 @@ data class MangaExtensionDetailsScreen(
             onClickUninstall = screenModel::uninstallExtension,
             onClickUpdate = screenModel::updateExtension, // KOMI
             onClickSource = screenModel::toggleSource,
+            // KOMI -->
+            onClickBrowseSource = {
+                navigator.push(eu.kanade.tachiyomi.ui.browse.manga.source.browse.BrowseMangaSourceScreen(it, null))
+            },
+            // KOMI <--
             onClickIncognito = screenModel::toggleIncognito,
         )
 

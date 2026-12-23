@@ -105,6 +105,9 @@ class AnimeDownloader(
      */
     private val notifier by lazy { AnimeDownloadNotifier(context) }
 
+    // KOMI: Downloads → Error log
+    private val komiErrors by lazy { komiyomi.download.KomiDownloadErrors() }
+
     /**
      * Coroutine scope used for download job scheduling
      */
@@ -266,6 +269,7 @@ class AnimeDownloader(
             if (e is CancellationException) throw e
             logcat(LogPriority.ERROR, e)
             notifier.onError(e.message)
+            komiErrors.record(true, null, null, null, e.message, e) // KOMI
             stop()
         }
     }
@@ -352,6 +356,15 @@ class AnimeDownloader(
                 download.anime.title,
                 download.anime.id,
             )
+            // KOMI -->
+            komiErrors.record(
+                true,
+                download.source.name,
+                download.anime.title,
+                download.episode.name,
+                context.stringResource(AYMR.strings.download_insufficient_space),
+            )
+            // KOMI <--
             return
         }
 
@@ -398,6 +411,10 @@ class AnimeDownloader(
                 download.episode.name,
                 download.anime.title,
                 download.anime.id,
+            )
+            // KOMI
+            komiErrors.record(
+                true, download.source.name, download.anime.title, download.episode.name, error.message, error,
             )
         }
     }
@@ -485,6 +502,10 @@ class AnimeDownloader(
             if (e is CancellationException) throw e
             video.status = Video.State.ERROR
             notifier.onError(e.message, download.episode.name, download.anime.title, download.anime.id)
+            // KOMI -->
+            logcat(LogPriority.ERROR, e) { "Video download of ${download.episode.name} failed" }
+            komiErrors.record(true, download.source.name, download.anime.title, download.episode.name, e.message, e)
+            // KOMI <--
             progressJob?.cancel()
         }
     }
@@ -619,7 +640,14 @@ class AnimeDownloader(
                         }
                         continuation.resume(it)
                     } else {
-                        continuation.resumeWithException(Exception("Error in ffmpeg!"))
+                        // KOMI: say why FFmpeg failed (return code + its last log lines) for Downloads → Error log
+                        val ffmpegLog = it.logsAsString.orEmpty().lines().filter(String::isNotBlank).takeLast(8)
+                        continuation.resumeWithException(
+                            Exception(
+                                "Error in ffmpeg! (code ${it.returnCode})",
+                                Exception(ffmpegLog.joinToString("\n")),
+                            ),
+                        )
                     }
                 },
                 logCallback,
