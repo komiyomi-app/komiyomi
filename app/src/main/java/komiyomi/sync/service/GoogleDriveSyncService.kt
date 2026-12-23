@@ -19,8 +19,10 @@ import com.google.api.client.json.jackson2.JacksonFactory
 import com.google.api.services.drive.Drive
 import com.google.api.services.drive.DriveScopes
 import com.google.api.services.drive.model.File
+import eu.kanade.tachiyomi.util.PkceUtil
 import komiyomi.KomiyomiLinks
 import komiyomi.sync.SyncPreferences
+import komiyomi.tracking.KomiLoginGuard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -207,9 +209,16 @@ class GoogleDriveService(private val context: Context, private val syncPreferenc
             listOf(DriveScopes.DRIVE_FILE, DriveScopes.DRIVE_APPDATA),
         ).setAccessType("offline").build()
 
+        // PKCE: only the app that opened this page can use the code Google sends back
+        val pkce = PkceUtil.generateS256Codes()
+        syncPreferences.googleDriveCodeVerifier.set(pkce.codeVerifier)
+
         val url = flow.newAuthorizationUrl()
             .setRedirectUri(KomiyomiLinks.GOOGLE_DRIVE_REDIRECT_URI)
             .setApprovalPrompt("force")
+            .setState(KomiLoginGuard.begin(LOGIN_GUARD_KEY))
+            .set("code_challenge", pkce.codeChallenge)
+            .set("code_challenge_method", "S256")
             .build()
 
         return Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -270,7 +279,10 @@ class GoogleDriveService(private val context: Context, private val syncPreferenc
                 clientSecret,
                 authorizationCode,
                 KomiyomiLinks.GOOGLE_DRIVE_REDIRECT_URI,
-            ).setGrantType("authorization_code").execute()
+            )
+                .setGrantType("authorization_code")
+                .set("code_verifier", syncPreferences.googleDriveCodeVerifier.get())
+                .execute()
 
             syncPreferences.googleDriveAccessToken.set(tokenResponse.accessToken)
             syncPreferences.googleDriveRefreshToken.set(tokenResponse.refreshToken.orEmpty())
@@ -280,6 +292,8 @@ class GoogleDriveService(private val context: Context, private val syncPreferenc
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e) { "Failed to handle the Google authorization code" }
             activity.runOnUiThread { onFailure(e.localizedMessage ?: "Unknown error") }
+        } finally {
+            syncPreferences.googleDriveCodeVerifier.delete()
         }
     }
 
@@ -287,5 +301,10 @@ class GoogleDriveService(private val context: Context, private val syncPreferenc
         syncPreferences.googleDriveAccessToken.delete()
         syncPreferences.googleDriveRefreshToken.delete()
         driveService = null
+    }
+
+    companion object {
+        /** Name of the Drive sign-in in [KomiLoginGuard]. */
+        const val LOGIN_GUARD_KEY = "google-drive"
     }
 }

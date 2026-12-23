@@ -264,5 +264,6 @@ class SimklApi(private val client: OkHttpClient, interceptor: SimklInterceptor) 
                 .appendQueryParameter("client_id", CLIENT_ID)
                 .appendQueryParameter("redirect_uri", REDIRECT_URL)
                 .build()
+                .also { komiyomi.tracking.KomiLoginGuard.begin("simkl-auth") } // KOMI: this site may not return `state`
     }
 }

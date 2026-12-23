@@ -395,6 +395,7 @@ class MyAnimeListApi(
             .appendQueryParameter("client_id", CLIENT_ID)
             .appendQueryParameter("code_challenge", getPkceChallengeCode())
             .appendQueryParameter("response_type", "code")
+            .appendQueryParameter("state", komiyomi.tracking.KomiLoginGuard.begin("myanimelist-auth")) // KOMI
             .build()
 
         fun mangaUrl(id: Long): Uri = "$BASE_API_URL/manga".toUri().buildUpon()

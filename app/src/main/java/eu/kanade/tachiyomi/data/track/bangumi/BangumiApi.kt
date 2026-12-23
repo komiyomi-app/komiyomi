@@ -285,6 +285,7 @@ class BangumiApi(
                 .appendQueryParameter("client_id", CLIENT_ID)
                 .appendQueryParameter("response_type", "code")
                 .appendQueryParameter("redirect_uri", REDIRECT_URL)
+                .appendQueryParameter("state", komiyomi.tracking.KomiLoginGuard.begin("bangumi-auth")) // KOMI
                 .build()
 
         fun refreshTokenRequest(token: String) = POST(

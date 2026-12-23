@@ -221,6 +221,7 @@ class HikkaApi(
             .appendQueryParameter("reference", CLIENT_REFERENCE)
             .appendQueryParameter("scope", SCOPE)
             .build()
+            .also { komiyomi.tracking.KomiLoginGuard.begin("hikka-auth") } // KOMI: this site may not return `state`
 
         fun refreshTokenRequest(accessToken: String): Request {
             val headers = Headers.Builder()

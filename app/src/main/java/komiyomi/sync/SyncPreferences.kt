@@ -56,6 +56,12 @@ class SyncPreferences(
         "",
     )
 
+    /** One-time secret of a sign-in in progress, see GoogleDriveService.getSignInIntent. */
+    val googleDriveCodeVerifier: Preference<String> = preferenceStore.getString(
+        Preference.appStateKey("komi_google_drive_code_verifier"),
+        "",
+    )
+
     /** Advanced: a user's own Google OAuth client. Overrides [KomiyomiLinks.GOOGLE_DRIVE_CLIENT_ID]. */
     val googleDriveClientId: Preference<String> = preferenceStore.getString("komi_google_drive_client_id", "")
     val googleDriveClientSecret: Preference<String> = preferenceStore.getString(

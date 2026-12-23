@@ -259,6 +259,7 @@
 
         <activity
             android:name=".ui.setting.track.TrackLoginActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="true"
             android:label="@string/track_activity_name">
             <intent-filter>
@@ -288,6 +289,7 @@
         <!-- KOMI start: C25 Google Drive sign-in redirect (<applicationId>:/oauth2redirect) -->
         <activity
             android:name="komiyomi.sync.GoogleDriveLoginActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="true"
             android:label="Google Drive">
             <intent-filter>

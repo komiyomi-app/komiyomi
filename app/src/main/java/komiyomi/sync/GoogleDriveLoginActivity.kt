@@ -6,6 +6,7 @@ import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import eu.kanade.tachiyomi.ui.setting.track.BaseOAuthLoginActivity
 import komiyomi.sync.service.GoogleDriveService
+import komiyomi.tracking.KomiLoginGuard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import tachiyomi.core.common.i18n.stringResource
@@ -15,9 +16,20 @@ import tachiyomi.i18n.komiyomi.KMR
 class GoogleDriveLoginActivity : BaseOAuthLoginActivity() {
 
     override fun handleResult(data: Uri?) {
-        val code = data?.getQueryParameter("code")
-        val error = data?.getQueryParameter("error")
+        if (data?.isHierarchical != true) return returnToSettings() // malformed link
+        val code = data.getQueryParameter("code")
+        val error = data.getQueryParameter("error")
+        val asked = KomiLoginGuard.consume(
+            GoogleDriveService.LOGIN_GUARD_KEY,
+            data.getQueryParameter("state"),
+            requireState = true,
+        )
         when {
+            // A reply nobody asked for could sync the library to someone else's Drive
+            !asked -> {
+                toast(stringResource(KMR.strings.track_login_not_started, "Google Drive"))
+                returnToSettings()
+            }
             code != null -> lifecycleScope.launch(Dispatchers.IO) {
                 GoogleDriveService(applicationContext, SyncPreferences()).handleAuthorizationCode(
                     code,

@@ -271,6 +271,7 @@ class ShikimoriApi(
             .appendQueryParameter("client_id", CLIENT_ID)
             .appendQueryParameter("redirect_uri", REDIRECT_URL)
             .appendQueryParameter("response_type", "code")
+            .appendQueryParameter("state", komiyomi.tracking.KomiLoginGuard.begin("shikimori-auth")) // KOMI
             .build()
 
         fun refreshTokenRequest(token: String) = POST(

@@ -590,5 +590,6 @@ class AnilistApi(val client: OkHttpClient, interceptor: AnilistInterceptor) {
             .appendQueryParameter("client_id", CLIENT_ID)
             .appendQueryParameter("response_type", "token")
             .build()
+            .also { komiyomi.tracking.KomiLoginGuard.begin("anilist-auth") } // KOMI: this site may not return `state`
     }
 }

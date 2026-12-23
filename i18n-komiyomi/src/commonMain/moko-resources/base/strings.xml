@@ -606,4 +606,9 @@
     <string name="download_group_waiting">%1$d · Waiting</string>
     <string name="download_group_error">%1$d · Error</string>
     <string name="download_cbz_create_error">Couldn\'t create the CBZ file</string>
+
+    <!-- Browser logins -->
+    <string name="track_login_success">Logged in to %1$s</string>
+    <string name="track_login_failed">Couldn\'t log in to %1$s. Try again.</string>
+    <string name="track_login_not_started">%1$s login expired or wasn\'t started here. Start it again from the app.</string>
 </resources>
