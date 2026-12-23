@@ -31,7 +31,7 @@ git diff 9741444 upstream/main -- path/to/file.kt
 
 ### Last checks
 - Aniyomi: no new commits after `9741444` (checked 2026-12-23).
-- Mihon: bug fixes checked and ported up to `e432937` (2026-12-16). Not ported yet: chapter thumbnails (`2cf5477`), tachiyomix 1.7 source API (`f8d0357`), predictive back (`fc09f26`). Next time start from `git -C upstream/mihon log --oneline e432937..origin/main`.
+- Mihon: bug fixes checked and ported up to `e432937` (2026-12-16). Not ported yet: predictive back (`fc09f26`); chapter thumbnails (`2cf5477`) wait on the tachiyomix 1.7 source API (`f8d0357`, ~100 files, DB migration), not worth porting until extensions built on lib 1.7 exist (Mihon still loads only 1.6). Next time start from `git -C upstream/mihon log --oneline e432937..origin/main`.
 
 ### Pulling individual features from Mihon / TachiyomiSY
 They aren't remotes (different history). Port by hand — see [recipes](04-recipes.md#port-a-tachiyomisy--mihon-feature). Refresh the reference clones in `upstream/` with:
