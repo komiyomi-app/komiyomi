@@ -629,4 +629,6 @@
     <string name="webview_block_redirects">Block redirects</string>
     <string name="webview_blocked">Stopped a jump to %1$s</string>
     <string name="webview_blocked_open">Open anyway</string>
+    <string name="webview_controls">Website controls</string>
+    <string name="webview_opening">Opening %1$s</string>
 </resources>

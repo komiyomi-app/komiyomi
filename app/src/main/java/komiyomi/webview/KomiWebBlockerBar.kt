@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import tachiyomi.i18n.komiyomi.KMR
 import tachiyomi.presentation.core.i18n.stringResource
 
-/** The two blocking switches under the WebView's top bar. Filled with a check = blocking. */
+/** The two blocking switches in the WebView's bottom panel. Filled with a check = blocking. */
 @Composable
 fun KomiWebBlockerBar(blocker: KomiWebBlocker, onReload: () -> Unit) {
     Row(

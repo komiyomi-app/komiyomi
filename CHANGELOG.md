@@ -14,7 +14,8 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ### Added
 
-- WebView: block ads and block redirects, with switches under the top bar.
+- WebView: sites fill the screen, with a loading cover and all controls in a bottom panel behind a floating button.
+- WebView: block ads and block redirects, with switches in the bottom panel.
 - Messages when a browser tracker login works or fails.
 - Warnings for sync servers without https and for backups that hold logins.
 

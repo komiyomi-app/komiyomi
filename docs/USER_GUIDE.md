@@ -91,8 +91,12 @@ Other title-page actions:
 - **Extension info:** **Update** shows when a newer version is in the repo; App info, Open repo and Copy package name are in `⋮`.
 - **Settings → Data and storage → Remove leftover titles** deletes titles that aren't in your library and have no progress (left over from browsing and changing sources).
 
-### WebView: ads and redirects
-When you open a site in the WebView, two switches sit under the top bar. A check mark means it is on. Both start on and are remembered for every site.
+### WebView: full screen, ads and redirects
+A site opened in the WebView fills the screen. While it first loads, a Komiyomi cover hides it (**✕** closes it); after that, a thin line at the top shows when a page is loading.
+
+Tap the **floating button** for the controls: close, back, forward, refresh, share, open in browser and clear cookies. Drag the button if it covers something. Tap the site or go back to hide the controls. The web address is in the panel: check it before typing a password.
+
+The panel also has two switches. A check mark means it is on. Both start on and are remembered for every site.
 - **Block ads:** stops known ad, pop-up and tracking services. The number is how many requests were stopped on this page. Changing it reloads the page.
 - **Block redirects:** stops pop-ups to other sites and jumps you didn't tap. A message names the site; tap **Open anyway** if you wanted it.
 
